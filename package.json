@@ -1,0 +1,194 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "gh-hub",
+  "title": "GitHub",
+  "description": "Search GitHub and manage your own repositories, stars, issues, pull requests, notifications, gists and more.",
+  "author": "twio142",
+  "license": "MIT",
+  "categories": [
+    "Developer Tools"
+  ],
+  "icon": "icon.png",
+  "commands": [
+    {
+      "name": "search-repositories",
+      "title": "Search Repositories",
+      "description": "Search GitHub repositories.",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "query",
+          "type": "text",
+          "placeholder": "Query",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "search-users",
+      "title": "Search Users",
+      "description": "Search GitHub users and organizations.",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "query",
+          "type": "text",
+          "placeholder": "Query",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "search-issues",
+      "title": "Search Issues",
+      "description": "Search GitHub issues and pull requests.",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "query",
+          "type": "text",
+          "placeholder": "Query",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "search-topics",
+      "title": "Search Topics",
+      "description": "Search GitHub topics.",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "query",
+          "type": "text",
+          "placeholder": "Query",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "my-repositories",
+      "title": "My Repositories",
+      "description": "Your repositories, most recently updated first.",
+      "mode": "view"
+    },
+    {
+      "name": "my-starred-repositories",
+      "title": "My Starred Repositories",
+      "description": "Repositories you have starred, most recently starred first.",
+      "mode": "view"
+    },
+    {
+      "name": "my-lists",
+      "title": "My Lists",
+      "description": "Your star lists and the repositories in them.",
+      "mode": "view"
+    },
+    {
+      "name": "my-watching-repositories",
+      "title": "My Watching Repositories",
+      "description": "Repositories you are watching.",
+      "mode": "view"
+    },
+    {
+      "name": "my-gists",
+      "title": "My Gists",
+      "description": "Your gists.",
+      "mode": "view"
+    },
+    {
+      "name": "my-starred-gists",
+      "title": "My Starred Gists",
+      "description": "Gists you have starred.",
+      "mode": "view"
+    },
+    {
+      "name": "my-following",
+      "title": "My Following",
+      "description": "Users you follow.",
+      "mode": "view"
+    },
+    {
+      "name": "my-issues",
+      "title": "My Issues",
+      "description": "Open issues you are subscribed to.",
+      "mode": "view"
+    },
+    {
+      "name": "my-pull-requests",
+      "title": "My Pull Requests",
+      "description": "Your open pull requests.",
+      "mode": "view"
+    },
+    {
+      "name": "my-notifications",
+      "title": "My Notifications",
+      "description": "Your unread notifications.",
+      "mode": "view"
+    },
+    {
+      "name": "my-projects",
+      "title": "My Projects",
+      "description": "Your projects.",
+      "mode": "view"
+    },
+    {
+      "name": "my-codespaces",
+      "title": "My Codespaces",
+      "description": "Your codespaces.",
+      "mode": "view"
+    },
+    {
+      "name": "new-repository",
+      "title": "New Repository",
+      "description": "Create a repository under your account.",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "text",
+          "placeholder": "Name",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "more",
+      "title": "More",
+      "description": "Your profile, settings and tokens pages, copy your public SSH keys, clear the cache.",
+      "mode": "view",
+      "keywords": [
+        "profile",
+        "settings",
+        "tokens",
+        "keys",
+        "ssh",
+        "cache"
+      ]
+    }
+  ],
+  "preferences": [
+    {
+      "name": "personalAccessToken",
+      "type": "password",
+      "required": true,
+      "title": "Personal Access Token",
+      "description": "A classic personal access token with the scopes codespace, copilot, gist, notifications, project, read:enterprise, read:org, repo, user, workflow. Create one at https://github.com/settings/tokens/new?description=Raycast%20GitHub&scopes=codespace,copilot,gist,notifications,project,read:enterprise,read:org,repo,user,workflow (fine-grained tokens are not supported)."
+    }
+  ],
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "lint": "ray lint",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@raycast/api": "^2.15.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
