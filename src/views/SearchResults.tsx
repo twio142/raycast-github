@@ -18,7 +18,7 @@ import { AnyItem, itemKey } from '../components/items';
 import { errorMessage } from '../lib/errors';
 import { scopeWithState, STATE_TITLES } from '../lib/filters';
 import { useDebounced, useSearch, useSessionFilter } from '../lib/hooks';
-import { isTinycast, SECOND_ACTION, SHORTCUTS } from '../lib/host';
+import { isTinycast, SHORTCUTS } from '../lib/host';
 
 const WEB_TYPES: Record<SearchType, WebSearchType> = {
   REPOSITORY: 'repositories',
@@ -143,6 +143,7 @@ export function SearchResults({ type, seed = '', prefix: scope = '', stateFilter
         : search.error && search.items.length === 0
           ? (
               <List.EmptyView
+                icon={Icon.Warning}
                 title="Search failed"
                 description={errorMessage(search.error)}
                 actions={(
@@ -155,6 +156,7 @@ export function SearchResults({ type, seed = '', prefix: scope = '', stateFilter
             )
           : (
               <List.EmptyView
+                icon={search.isLoading || pending ? Icon.CircleProgress : Icon.MagnifyingGlass}
                 title={search.isLoading || pending
                   ? 'Searching…'
                   : `No results for “${query}”`}

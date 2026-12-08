@@ -1,7 +1,7 @@
 // Releases (latest 10) and a release's assets (SPEC, "Releases → Assets").
 
 import type { Asset, Release, Repo } from '../api/types';
-import { List } from '@raycast/api';
+import { Icon, List } from '@raycast/api';
 import { RetryActions } from '../components/actions';
 import { AssetItem, ReleaseItem } from '../components/items';
 import { errorMessage } from '../lib/errors';
@@ -19,13 +19,14 @@ export function ReleasesView({ repo, load }: { repo: Repo, load: () => Promise<R
       {res.error && !res.data
         ? (
             <List.EmptyView
+              icon={Icon.Warning}
               title="Couldn't load releases"
               description={errorMessage(res.error)}
               actions={<RetryActions onRetry={() => void res.revalidate()} />}
             />
           )
         : (
-            <List.EmptyView title={res.isLoading ? 'Loading…' : 'No releases'} />
+            <List.EmptyView icon={res.isLoading ? Icon.CircleProgress : Icon.Tag} title={res.isLoading ? 'Loading…' : 'No releases'} />
           )}
       {(res.data ?? []).map(release => (
         <ReleaseItem key={release.id} release={release} list={list} />
@@ -44,13 +45,14 @@ export function AssetsView({ releaseId, title, load }: { releaseId: string, titl
       {res.error && !res.data
         ? (
             <List.EmptyView
+              icon={Icon.Warning}
               title="Couldn't load assets"
               description={errorMessage(res.error)}
               actions={<RetryActions onRetry={() => void res.revalidate()} />}
             />
           )
         : (
-            <List.EmptyView title={res.isLoading ? 'Loading…' : 'No assets'} />
+            <List.EmptyView icon={res.isLoading ? Icon.CircleProgress : Icon.Box} title={res.isLoading ? 'Loading…' : 'No assets'} />
           )}
       {(res.data ?? []).map(asset => (
         <AssetItem key={asset.id} asset={asset} list={list} />

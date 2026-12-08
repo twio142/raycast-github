@@ -4,7 +4,7 @@
 
 import type { Notification } from '../api/types';
 import type { NotificationFilter } from '../lib/filters';
-import { List } from '@raycast/api';
+import { Icon, List } from '@raycast/api';
 import { fetchNotifications } from '../api/endpoints';
 import { web } from '../api/urls';
 import { RetryActions } from '../components/actions';
@@ -63,15 +63,18 @@ export function NotificationsView() {
       {res.error && !res.data
         ? (
             <List.EmptyView
+              icon={Icon.Warning}
               title="Couldn't load notifications"
               description={errorMessage(res.error)}
               actions={<RetryActions onRetry={() => void res.revalidate()} />}
             />
           )
         : (
-            <List.EmptyView title={res.isLoading
-              ? 'Loading…'
-              : all ? 'No notifications' : 'No unread notifications'}
+            <List.EmptyView
+              icon={res.isLoading ? Icon.CircleProgress : Icon.Bell}
+              title={res.isLoading
+                ? 'Loading…'
+                : all ? 'No notifications' : 'No unread notifications'}
             />
           )}
       <List.Section title={all ? 'All' : 'Unread'} subtitle={subtitle}>

@@ -2,7 +2,7 @@
 // the match-string keywords, Open on GitHub (⌘⇧O) and Refresh (⌘R) on every item.
 
 import type { AnyItemData } from '../components/items';
-import { List } from '@raycast/api';
+import { Icon, List } from '@raycast/api';
 import { RetryActions } from '../components/actions';
 import { AnyItem, itemKey } from '../components/items';
 import { errorMessage } from '../lib/errors';
@@ -47,15 +47,18 @@ export function MyList<T extends AnyItemData>({
       {res.error && !res.data
         ? (
             <List.EmptyView
+              icon={Icon.Warning}
               title={`Couldn't load ${title}`}
               description={errorMessage(res.error)}
               actions={<RetryActions onRetry={() => void res.revalidate()} />}
             />
           )
         : (
-            <List.EmptyView title={res.isLoading
-              ? 'Loading…'
-              : (emptyTitle ?? `No ${title}`)}
+            <List.EmptyView
+              icon={res.isLoading ? Icon.CircleProgress : Icon.Tray}
+              title={res.isLoading
+                ? 'Loading…'
+                : (emptyTitle ?? `No ${title}`)}
             />
           )}
       {items.map(item => (

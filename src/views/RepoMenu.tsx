@@ -67,13 +67,14 @@ export function RepoMenu({ repo: given, id, counts: known }: { repo?: Repo, id?:
         {node.error
           ? (
               <List.EmptyView
+                icon={Icon.Warning}
                 title="Repository not found"
                 description={errorMessage(node.error)}
                 actions={<RetryActions onRetry={() => void node.revalidate()} />}
               />
             )
           : (
-              <List.EmptyView title="Loading…" />
+              <List.EmptyView icon={Icon.CircleProgress} title="Loading…" />
             )}
       </List>
     );

@@ -37,13 +37,14 @@ export function TreeView({ repo, folder }: { repo: Repo, folder?: string }) {
       {res.error && !tree
         ? (
             <List.EmptyView
+              icon={Icon.Warning}
               title="Couldn't load the tree"
               description={errorMessage(res.error)}
               actions={<RetryActions onRetry={() => void res.revalidate()} />}
             />
           )
         : (
-            <List.EmptyView title={res.isLoading ? 'Loading…' : 'Empty'} />
+            <List.EmptyView icon={res.isLoading ? Icon.CircleProgress : Icon.Folder} title={res.isLoading ? 'Loading…' : 'Empty'} />
           )}
       {tree?.truncated && !folder && (
         <List.Item

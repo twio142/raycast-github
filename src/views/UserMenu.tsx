@@ -30,13 +30,14 @@ export function UserMenu({ user: given, id }: { user?: User, id?: string }) {
         {node.error
           ? (
               <List.EmptyView
+                icon={Icon.Warning}
                 title="User not found"
                 description={errorMessage(node.error)}
                 actions={<RetryActions onRetry={() => void node.revalidate()} />}
               />
             )
           : (
-              <List.EmptyView title="Loading…" />
+              <List.EmptyView icon={Icon.CircleProgress} title="Loading…" />
             )}
       </List>
     );
