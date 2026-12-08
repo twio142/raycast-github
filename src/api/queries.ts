@@ -187,7 +187,7 @@ query MyIssues($cursor: String, $first: Int!, $states: [IssueState!]) {
       first: $first
       after: $cursor
       orderBy: {field: UPDATED_AT, direction: DESC}
-      filterBy: {viewerSubscribed: true, states: $states}
+      filterBy: {states: $states}
     ) {
       nodes { ...queryIssue }
       ${PAGE_INFO}
